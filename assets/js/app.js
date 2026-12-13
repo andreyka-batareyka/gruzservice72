@@ -1,5 +1,5 @@
 /* ============================================================
-   ПОРЯДОК 72 — интерактив
+   ГРУЗСЕРВИС 72 — интерактив
    ============================================================ */
 (function () {
   'use strict';
@@ -302,7 +302,39 @@
     nums.forEach(function (n) { io.observe(n); });
   }
 
-  /* ---------- 9. Запуск ---------- */
+  /* ---------- 9. Яндекс.Метрика + цели ---------- */
+  function initMetrika() {
+    var id = SITE.metrikaId;
+    if (!id) return;
+    /* счётчик */
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0];
+      k.async = 1; k.src = r; a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://cdn.jsdelivr.net/npm/yandex-metrica-watch/tag.js', 'ym');
+    window.ym(id, 'init', {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: false
+    });
+    /* клик по любой кнопке «Позвонить» — цель для Директа */
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
+      if (el) window.ym(id, 'reachGoal', 'phone_call');
+    }, true);
+    /* калькулятор — микроконверсия */
+    var calc = $('[data-calc-root], .calc');
+    if (calc) {
+      calc.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('button, a')) {
+          window.ym(id, 'reachGoal', 'calc_use');
+        }
+      }, true);
+    }
+  }
+
+  /* ---------- 10. Запуск ---------- */
   function boot() {
     applyConfig();
     initMenu();
@@ -312,6 +344,7 @@
     initFaq();
     initReveal();
     initCounters();
+    initMetrika();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
