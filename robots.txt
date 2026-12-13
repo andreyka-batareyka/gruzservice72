@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://andreyka-batareyka.github.io/gruzservice72/sitemap.xml
+Sitemap: https://gruzservice72.ru/sitemap.xml

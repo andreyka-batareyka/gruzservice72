@@ -149,6 +149,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero .hero__cta .btn--ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .32); }
 .hero .hero__cta .btn--ghost:hover { background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1.5px #fff; }
 
+/* кнопка мессенджера MAX — фиолетовый акцент */
+.btn--max { color: #7C4DFF; box-shadow: inset 0 0 0 1.5px rgba(124, 77, 255, .40); }
+.btn--max:hover { background: rgba(124, 77, 255, .10); box-shadow: inset 0 0 0 1.5px #7C4DFF; }
+.sec--dark .btn--max, .sec--ink2 .btn--max { color: #A78BFA; box-shadow: inset 0 0 0 1.5px rgba(167, 139, 250, .45); }
+.sec--dark .btn--max:hover, .sec--ink2 .btn--max:hover { background: rgba(167, 139, 250, .14); box-shadow: inset 0 0 0 1.5px #A78BFA; }
+.ftr .btn--ghost { color: var(--on-dark); box-shadow: inset 0 0 0 1.5px var(--line-dark); }
+.ftr .btn--ghost:hover { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1.5px var(--on-dark); }
+.ftr .btn--max { color: #A78BFA; box-shadow: inset 0 0 0 1.5px rgba(167, 139, 250, .45); }
+.ftr .btn--max:hover { background: rgba(167, 139, 250, .14); box-shadow: inset 0 0 0 1.5px #A78BFA; }
+
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- 5. Шапка ---------- */

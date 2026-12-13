@@ -30,12 +30,23 @@
       });
     }
     $$('[data-telegram]').forEach(function (el) {
-      if (!SITE.telegram) { el.closest('[data-social-block]') && el.closest('[data-social-block]').remove(); return; }
+      if (!SITE.telegram) { el.remove(); return; }
       el.setAttribute('href', 'https://t.me/' + SITE.telegram.replace('@', ''));
     });
     $$('[data-whatsapp]').forEach(function (el) {
-      if (!SITE.whatsapp) { el.closest('[data-social-block]') && el.closest('[data-social-block]').remove(); return; }
+      if (!SITE.whatsapp) { el.remove(); return; }
       el.setAttribute('href', 'https://wa.me/' + SITE.whatsapp);
+    });
+    $$('[data-max]').forEach(function (el) {
+      if (!SITE.max) { el.remove(); return; }
+      var link = String(SITE.max).trim();
+      el.setAttribute('href', link.charAt(0) === '/' ? 'https://max.ru' + link : link);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
+    });
+    /* блок с мессенджерами убираем, только если кнопок не осталось */
+    $$('[data-social-block]').forEach(function (block) {
+      if (!block.children.length) block.remove();
     });
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
     if (SITE.yandexVerify) {

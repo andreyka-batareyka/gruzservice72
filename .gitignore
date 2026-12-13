@@ -1,0 +1,13 @@
+# Служебное
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Редакторы
+.idea/
+.vscode/
+*.swp
+
+# Логи и временное
+*.log
+*.tmp
