@@ -12,7 +12,6 @@
   function applyConfig() {
     var map = [
       ['[data-brand]', SITE.brand],
-      ['[data-legal]', SITE.legalName],
       ['[data-phone]', SITE.phone],
       ['[data-hours]', SITE.workHours]
     ];
@@ -104,7 +103,6 @@
       truck: 1600,   // Газель, ₽/час
       loader: 700,   // один грузчик, ₽/час
       bundle: 2800,  // комплект «Газель + 2 грузчика», ₽/час
-      minHours: 1
     },
     trash: { min: 3500 }
   };
@@ -201,17 +199,17 @@
     if (sub) {
       sub.textContent = key === 'move'
         ? (res.perHour.toLocaleString('ru-RU') + ' ₽/час · ' + res.hours + ' ' + plural(res.hours, 'час', 'часа', 'часов'))
-        : 'Точная сумма — после разговора';
+        : 'От 3 500 ₽ за рейс · зависит от объёма и вида мусора';
     }
     if (note) {
       if (key === 'trash') {
-        note.textContent = 'Фиксированной цены нет: объём, этаж и тип мусора считаем на месте. От 3 500 ₽.';
+        note.textContent = 'От 3 500 ₽ за рейс Газели. Итоговая стоимость зависит от объёма и вида мусора и согласовывается заранее.';
       } else if (res.discount) {
         note.textContent = 'Учтена скидка 15% за комплекс: переезд + вывоз мусора.';
       } else if (res.tael) {
         note.textContent = 'Такелажные работы считаем отдельно — уточним по телефону.';
       } else {
-        note.textContent = 'Оплата по часам: минимум 1 час. Точную сумму назовём по телефону.';
+        note.textContent = 'Стоимость и продолжительность заказа согласуем заранее. Точную сумму назовём по телефону.';
       }
     }
   }

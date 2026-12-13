@@ -30,7 +30,7 @@
 
   <text x="80" y="290" font-family="Montserrat, Arial, sans-serif" font-size="72" font-weight="800" fill="#F3F6F4">Перевезём вещи</text>
   <text x="80" y="372" font-family="Montserrat, Arial, sans-serif" font-size="72" font-weight="800" fill="url(#acc)">и вывезем хлам</text>
-  <text x="80" y="428" font-family="Montserrat, Arial, sans-serif" font-size="26" font-weight="500" fill="#A6B4AD">Квартирные и офисные переезды · Вывоз мусора · Свои газели и грузчики</text>
+  <text x="80" y="428" font-family="Montserrat, Arial, sans-serif" font-size="26" font-weight="500" fill="#A6B4AD">Квартирные и офисные переезды · Вывоз мусора · Газель с грузчиками</text>
 
   <g transform="translate(80,480)">
     <rect width="342" height="72" rx="36" fill="#FF6A2B"/>
