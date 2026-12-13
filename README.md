@@ -92,8 +92,11 @@ var PRICE = {
 
 После этого: репозиторий → Settings → Pages → включить **Enforce HTTPS**.
 
-> Пока DNS не прописан, сайт доступен по адресу
-> `https://andreyka-batareyka.github.io/gruzservice72/`.
+> Пока DNS не прописан, **сайт снаружи недоступен**: после добавления `CNAME` адрес
+> `https://andreyka-batareyka.github.io/gruzservice72/` отдаёт 301-редирект на
+> `gruzservice72.ru`, а его DNS ещё не разошёлся. Это нормальное поведение GitHub
+> Pages и чинится одной записью DNS — пропишите его в первую очередь.
+>
 > Репозиторий не удалять и не откатывать canonical на `github.io` — это обнулит
 > накопленный вес домена.
 
