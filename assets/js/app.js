@@ -104,7 +104,14 @@
       loader: 700,   // один грузчик, ₽/час
       bundle: 2800,  // комплект «Газель + 2 грузчика», ₽/час
     },
-    trash: { min: 3500 }
+    trash: {
+      base: 3500,
+      loader: 700,
+      floor2to4: 1400,
+      floor5plus: 2000,
+      bags: 500,
+      disassembly: 1400
+    }
   };
 
   function chipVal(group) {
@@ -143,8 +150,32 @@
   }
 
   function calcTrash(panel) {
-    /* фиксированной цены нет — считаем только отправную точку */
-    return { total: PRICE.trash.min, discount: 0, fixed: true };
+    var loaders = parseInt(chipVal($('[data-calc="loadersT"]', panel) || document.createElement('div')) || '0', 10);
+    var floor = $('[data-calc="floorT"]', panel);
+    var floorValue = floor ? floor.value : 'lift';
+    var extraKeys = $$('.chip.is-active', $('[data-calc="trashExtras"]', panel) || document.createElement('div'))
+      .map(function (chip) { return chip.getAttribute('data-val'); });
+
+    var floorExtra = floorValue === 'nolift14' ? PRICE.trash.floor2to4
+      : floorValue === 'nolift5' ? PRICE.trash.floor5plus : 0;
+    var extrasTotal = 0;
+    if (extraKeys.indexOf('pack') > -1) extrasTotal += PRICE.trash.bags;
+    if (extraKeys.indexOf('disasm') > -1) extrasTotal += PRICE.trash.disassembly;
+
+    var total = PRICE.trash.base + loaders * PRICE.trash.loader + floorExtra + extrasTotal;
+    var negotiated = [];
+    if (extraKeys.indexOf('dem') > -1) negotiated.push('демонтаж');
+    if (extraKeys.indexOf('pod') > -1) negotiated.push('подъём крупногабаритных предметов');
+
+    return {
+      total: total,
+      loaders: loaders,
+      floorExtra: floorExtra,
+      extrasTotal: extrasTotal,
+      bagsSelected: extraKeys.indexOf('pack') > -1,
+      disassemblySelected: extraKeys.indexOf('disasm') > -1,
+      negotiated: negotiated
+    };
   }
 
   function initCalc() {
@@ -197,13 +228,22 @@
     var sub = $('[data-price-sub]', root);
     if (out) out.textContent = 'от ' + money(res.total);
     if (sub) {
-      sub.textContent = key === 'move'
-        ? (res.perHour.toLocaleString('ru-RU') + ' ₽/час · ' + res.hours + ' ' + plural(res.hours, 'час', 'часа', 'часов'))
-        : 'От 3 500 ₽ за рейс · зависит от объёма и вида мусора';
+      if (key === 'move') {
+        sub.textContent = res.perHour.toLocaleString('ru-RU') + ' ₽/час · ' + res.hours + ' ' + plural(res.hours, 'час', 'часа', 'часов');
+      } else {
+        var parts = [money(PRICE.trash.base) + ' базовый вывоз'];
+        if (res.loaders) parts.push(money(res.loaders * PRICE.trash.loader) + ' за грузчиков');
+        if (res.floorExtra) parts.push(money(res.floorExtra) + ' за этаж');
+        if (res.bagsSelected) parts.push(money(PRICE.trash.bags) + ' за мешки и плёнку');
+        if (res.disassemblySelected) parts.push(money(PRICE.trash.disassembly) + ' за разборку мебели');
+        sub.textContent = parts.join(' + ');
+      }
     }
     if (note) {
       if (key === 'trash') {
-        note.textContent = 'От 3 500 ₽ за рейс Газели. Итоговая стоимость зависит от объёма и вида мусора и согласовывается заранее.';
+        note.textContent = res.negotiated.length
+          ? 'Предварительная сумма не включает ' + res.negotiated.join(' и ') + '. Стоимость этих работ согласуем отдельно. Окончательная цена вывоза зависит также от вида и фактического объёма мусора.'
+          : 'Предварительный расчёт. Окончательная стоимость зависит от вида и фактического объёма мусора и согласовывается заранее.';
       } else if (res.discount) {
         note.textContent = 'Учтена скидка 15% за комплекс: переезд + вывоз мусора.';
       } else if (res.tael) {
