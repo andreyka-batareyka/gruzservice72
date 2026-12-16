@@ -10,8 +10,8 @@ window.SITE = {
   brand: 'ГрузСервис 72',
 
   /* Телефон */
-  phone: '+7 (995) 239-91-36',
-  phoneHref: '+79952399136',
+  phone: '+7 (932) 488-70-88',
+  phoneHref: '+7 (932) 488-70-88',
   phoneSecondary: '',
   phoneSecondaryHref: '',
 
